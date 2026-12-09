@@ -131,7 +131,7 @@ Output names use Bricks t-shirt steps: `--space-2xs`, `--space-xs`, `--space-s`,
 
 **`scaleNames` must list exactly the steps `scaleRange` produces, in order** — eight names here for `from: -3, to: 4`. The builder generates one variable per `scaleNames` entry, and `regenerateVariables()` reads a variable's step from its index in that list. A short or misaligned list silently rewrites every value at the wrong step the next time the html font size or screen widths change.
 
-Review with the user and adjust the ratios. `generate-scale-variables` rejects
+Review with the user and adjust the ratios. Initial generation rejects
 `save: true`; preview with `save: false`, then persist the returned rows as described
 below. First create or update the complete category list with
 `set-global-variable-categories`, passing the
@@ -177,7 +177,7 @@ stop and regenerate both spacing and typography scales from a fresh read.
 
 Do not create static `text-*`, `fs-*`, or matching typography-prefix variables by hand when the category has a scale config.
 
-As with spacing, `generate-scale-variables` is preview-only. Persist its exact rows
+As with spacing, initial generation is preview-only. Persist its exact rows
 through ownership-guarded `set-global-variables`; do not retry `save: true`.
 
 ## Step 8: complete the root theme style

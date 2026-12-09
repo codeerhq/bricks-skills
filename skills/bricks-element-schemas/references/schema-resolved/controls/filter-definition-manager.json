@@ -1,16 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://controls/filter-definition-manager",
-  "schemaVersion": "2.5-beta",
+  "schemaVersion": "2.5",
   "title": "Filter Definition Manager Control",
-  "description": "Unknown control type: filter-definition-manager",
-  "type": [
-    "string",
-    "object",
-    "array",
-    "boolean",
-    "number"
-  ],
+  "description": "Global filter ID, or an empty string for a local filter",
+  "type": "string",
   "controlProperties": [
     "type",
     "label"

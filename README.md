@@ -153,7 +153,7 @@ Release flow:
 1. Update the skills.
 2. Bump `VERSION`.
 3. Add notes to `CHANGELOG.md`.
-4. Create a GitHub Release with a tag matching the version, for example `v0.2.0-beta.1`.
+4. Create a GitHub Release with a tag matching the version, for example `v0.2.0`.
 
 Do not rely on `main` as the user-facing update channel.
 

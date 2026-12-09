@@ -133,8 +133,8 @@ The base `Element` class provides defaults. Override only what the element needs
 
 Your `render()` method runs on the frontend. In the builder, Bricks chooses one of two render paths:
 
-- If a script with ID `tmpl-bricks-element-{name}` exists, the iframe uses the Vue x-template (`src/vue/store/actions.js:4274`).
-- If no x-template exists, the iframe uses `bricks-element-php`, which renders through PHP AJAX (`src/vue/store/actions.js:4279`, `src/vue/iframe.js:79`).
+- If a script with ID `tmpl-bricks-element-{name}` exists, the iframe uses the Vue x-template (`src/vue/store/actions.js:4824`).
+- If no x-template exists, the iframe uses `bricks-element-php`, which renders through PHP AJAX (`src/vue/store/actions.js:4829`, `src/vue/iframe.js:79`).
 
 Two options:
 
@@ -146,7 +146,7 @@ Tradeoff: slower builder (round-trip per edit), but guaranteed visual parity.
 
 ### Option 2: Mirror logic in Vue x-template
 
-Override static `render_builder()` and echo a script template that reproduces your PHP render logic client-side. `Builder::element_x_templates()` calls each registered element class's `render_builder()` in the builder iframe (`includes/builder.php:1202-1208`).
+Override static `render_builder()` and echo a script template that reproduces your PHP render logic client-side. `Builder::element_x_templates()` calls each registered element class's `render_builder()` in the builder iframe (`includes/builder.php:1216-1222`).
 
 ```html
 <script type="text/x-template" id="tmpl-bricks-element-pricing-card">

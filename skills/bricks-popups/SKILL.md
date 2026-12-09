@@ -86,7 +86,7 @@ Bricks exposes 4 frequency counters per popup (stored in browser state by popup 
 
 Configured on the popup template's settings (`popupLimit*` keys). `popupLimitTimeStorage` is the hours-TTL for the time layer.
 
-The limit check runs in `bricksPopupCheckLimit()` (`src/assets/js/frontend.js:14136`) before `bricksOpenPopup()` proceeds.
+The limit check runs in `bricksPopupCheckLimit()` (`src/assets/js/frontend.js:14825`) before `bricksOpenPopup()` proceeds.
 
 **Testing frequency limits:** clear only the tested popup’s `brx_popup_{id}_*` storage keys before retesting.
 

@@ -115,7 +115,7 @@ Generic WP custom-field access uses the `cf_` prefix:
 - Relationship/post-object fields need the `:array_value|` pattern or a loop:
   - In a template displaying an ACF Relationship field: drop a Posts loop inside, set query to "Include -> dynamic data -> `{acf_my_rel}`".
   - Loop iterates related posts, `{post_title}` inside binds to the current related post.
-- Repeater/Flexible Content: discover the provider-backed query type through `list-query-types` and use the actual field-specific `objectType`. The outer display tag can return a row count; it is not automatically an Array-loop source. Use **bricks-query-loops** for row/subfield context. Reserve Array loops for a supported source that returns parseable array data.
+- Repeater/Flexible Content: discover the provider-backed query type through `list-query-loop-types` and use the actual field-specific `objectType`. The outer display tag can return a row count; it is not automatically an Array-loop source. Use **bricks-query-loops** for row/subfield context. Reserve Array loops for a supported source that returns parseable array data.
 
 ### WooCommerce
 Product tags resolve inside a product context: single product page, product-loop iteration, or an MCP preview call that passes a product `postId`. Cart tags such as `{woo_cart_items_count}` use the cart context instead; do not require a product loop for them. The dynamic-data parser itself does not support a `post_id` argument inside the tag.
@@ -132,7 +132,7 @@ Dynamic data supports parser keys after the tag, such as `@fallback`, `@sanitize
 
 ## Custom dynamic-data providers
 
-For custom tags, use `bricks/dynamic_tags_list` to expose the tag in the picker and `bricks/dynamic_data/render_tag` to render it. The internal provider registry is filtered through `bricks/dynamic_data/register_providers`, while `bricks/dynamic_data/register_hook` only changes the WP hook Bricks uses for provider registration (`includes/init.php:174-182`, `includes/integrations/dynamic-data/providers.php:97-106`).
+For custom tags, use `bricks/dynamic_tags_list` to expose the tag in the picker and `bricks/dynamic_data/render_tag` to render it. The internal provider registry is filtered through `bricks/dynamic_data/register_providers`, while `bricks/dynamic_data/register_hook` only changes the WP hook Bricks uses for provider registration (`includes/init.php:175-183`, `includes/integrations/dynamic-data/providers.php:105-114`).
 
 See the `bricks-custom-dynamic-data-providers` skill for the full pattern.
 

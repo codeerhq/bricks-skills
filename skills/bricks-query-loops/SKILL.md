@@ -76,7 +76,7 @@ Provider and filter-added types can also appear:
 | `wooCart` | WooCommerce | Current cart contents. |
 | any custom key | `bricks/setup/control_options` plus `bricks/query/run` | Plugins can register their own loop types. |
 
-`includes/setup.php:1241-1247` is only the seed list. The final list is produced after `bricks/setup/control_options` runs. Media is not a separate `objectType`: it is a Posts loop where `post_type` is `attachment`. Custom Query is also not an `objectType`; it is the PHP editor mode available for `post`, `term`, and `user` queries.
+`includes/setup.php:1258-1264` is only the seed list. The final list is produced after `bricks/setup/control_options` runs. Media is not a separate `objectType`: it is a Posts loop where `post_type` is `attachment`. Custom Query is also not an `objectType`; it is the PHP editor mode available for `post`, `term`, and `user` queries.
 
 ### Posts: the common gotchas
 

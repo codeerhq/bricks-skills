@@ -1,8 +1,8 @@
 {
-  "source": "Bricks 2.5-beta schema-docs-bundle/schema-resolved",
-  "bricksVersion": "2.5-beta",
-  "sourceCommit": "fdc8c0e9954946209074c7d22bb6334a7a4bc7c4",
-  "generatedAt": "2026-11-16T12:22:27Z",
+  "source": "Bricks 2.5 schema-docs-bundle/schema-resolved",
+  "bricksVersion": "2.5",
+  "sourceCommit": "643b0db0b5badb4053066743a17b24b41fb14836",
+  "generatedAt": "2026-12-09T08:59:28Z",
   "counts": {
     "elements": 184,
     "controls": 36,

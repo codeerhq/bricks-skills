@@ -68,7 +68,7 @@ result; inspect `partial` and `omittedElements` as described in
 
 ## Render order: why your override loses
 
-Bricks builds several CSS buckets first, then concatenates them in a fixed order in `Assets::generate_inline_css()`. Use the actual concatenation order, not the setup-comment order (`includes/assets.php:1117-1177`). Later buckets win at equal specificity:
+Bricks builds several CSS buckets first, then concatenates them in a fixed order in `Assets::generate_inline_css()`. Use the actual concatenation order, not the setup-comment order (`includes/assets.php:1155-1215`). Later buckets win at equal specificity:
 
 1. **Global variables**: `:root` variable CSS from the variable manager
 2. **Theme styles**: concatenated theme-style CSS

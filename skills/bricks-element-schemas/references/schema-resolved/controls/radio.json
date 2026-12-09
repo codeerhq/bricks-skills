@@ -1,16 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://controls/radio",
-  "schemaVersion": "2.5-beta",
+  "schemaVersion": "2.5",
   "title": "Radio Control",
-  "description": "Unknown control type: radio",
-  "type": [
-    "string",
-    "object",
-    "array",
-    "boolean",
-    "number"
-  ],
+  "description": "Selected option key",
+  "type": "string",
   "controlProperties": [
     "type",
     "options"
