@@ -13,7 +13,10 @@
   - Math knobs: `scaleType` (`tshirt` | `numeric` | `custom`), `minFontSize`, `maxFontSize`, `minScaleRatio` / `minScaleRatioSelect`, `maxScaleRatio` / `maxScaleRatioSelect`. Note: `*ScaleRatioSelect` wins unless it is the literal string `"custom"`, in which case `*ScaleRatio` is used.
 - **Keep `scaleRange` and `scaleNames` in agreement.** The builder generates exactly one variable per `scaleNames` entry. `generate-scale-variables` instead takes a `scaleRange: { from, to }`, so it is possible to generate 11 variables against a 7-entry `scaleNames` — after which the Style Manager preview and `regenerateVariables()` both map variables onto the wrong steps. `scaleRange: { from: -2, to: 4 }` matches a 7-name list with baseline at index 2.
 - `generate-scale-variables` with `save: false` returns candidate variables. Review names, values, and scope before saving; existing authorization to create the scale covers the matching persistence step.
-- `generate-scale-variables` does not support saving with `save: true`. Persist the
+- On Bricks 2.5+, apply a ratio change to an existing live scale by repeating the
+  previewed input with `save: true`, `expectedGenerationDigest` and both ownership
+  envelopes from `saveOwnership`. Initial generation, adding or removing steps,
+  drafts and Bricks 2.4 reject `save: true`. In those cases persist the
   previewed rows with `set-global-variables`, using one fresh
   `list-global-variables` response's `variableOwnership` and `categoryOwnership`.
   If the category itself must change, first send the complete preserved category

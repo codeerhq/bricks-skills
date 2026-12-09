@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://elements/slider",
-  "schemaVersion": "2.5-beta",
+  "schemaVersion": "2.5",
   "type": "object",
   "title": "Slidercarousel elementbricks",
   "description": "Schema for Bricks Slidercarousel elementbricks element",
@@ -38,6 +38,177 @@
         }
       },
       "controlType": "repeater"
+    },
+    "slidesToShow": {
+      "label": "Items to show",
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "slidesToScroll": {
+      "label": "Items to scroll",
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "gutter": {
+      "label": "Spacing (px)",
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "height": {
+      "label": "Min. height",
+      "units": true,
+      "css": [
+        {
+          "property": "min-height",
+          "selector": ".swiper-slide"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "effect": {
+      "label": "Effect",
+      "options": {
+        "slide": "Slide",
+        "fade": "Fade",
+        "cube": "Cube",
+        "coverflow": "Coverflow",
+        "flip": "Flip"
+      },
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Single selection"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Multiple selection"
+          }
+        ]
+      },
+      "controlType": "select"
+    },
+    "swiperLoop": {
+      "label": "Loop",
+      "options": {
+        "enable": "Enable",
+        "disable": "Disable"
+      },
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Single selection"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Multiple selection"
+          }
+        ]
+      },
+      "controlType": "select"
+    },
+    "speed": {
+      "label": "Animation speed in ms",
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "disableLazyLoad": {
+      "label": "Disable lazy load",
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "autoplay": {
+      "label": "Autoplay",
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "pauseOnHover": {
+      "label": "Pause on hover",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "autoplaySpeed": {
+      "label": "Autoplay delay in ms",
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
     },
     "titleMargin": {
       "label": "Title margin",
@@ -86,6 +257,10 @@
         "properties": {
           "font-family": {
             "type": "string"
+          },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
           },
           "font-size": {
             "type": "string"
@@ -183,6 +358,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -288,6 +561,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -384,6 +661,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -876,6 +1251,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -972,6 +1351,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -1063,6 +1540,1295 @@
         ]
       },
       "controlType": "number"
+    },
+    "arrows": {
+      "label": "Show arrows",
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "arrowHeight": {
+      "label": "Height",
+      "units": true,
+      "css": [
+        {
+          "property": "height",
+          "selector": ".swiper-button"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "arrowWidth": {
+      "label": "Width",
+      "units": true,
+      "css": [
+        {
+          "property": "width",
+          "selector": ".swiper-button"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "arrowBackground": {
+      "label": "Background",
+      "css": [
+        {
+          "property": "background-color",
+          "selector": ".swiper-button"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "description": "Color value in various formats",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "hex": {
+                "type": "string",
+                "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+              }
+            },
+            "required": [
+              "hex"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "rgb": {
+                "type": "string",
+                "pattern": "^rgba?\\("
+              }
+            },
+            "required": [
+              "rgb"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "hsl": {
+                "type": "string",
+                "pattern": "^hsla?\\("
+              }
+            },
+            "required": [
+              "hsl"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "raw": {
+                "type": "string",
+                "description": "Raw color value or CSS variable"
+              }
+            },
+            "required": [
+              "raw"
+            ]
+          }
+        ]
+      },
+      "controlType": "color"
+    },
+    "arrowBorder": {
+      "label": "Border",
+      "css": [
+        {
+          "property": "border",
+          "selector": ".swiper-button"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "Border settings",
+        "properties": {
+          "width": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "none",
+              "solid",
+              "dashed",
+              "dotted",
+              "double",
+              "groove",
+              "ridge",
+              "inset",
+              "outset"
+            ]
+          },
+          "color": {
+            "description": "Color value in various formats",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hex": {
+                    "type": "string",
+                    "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                  }
+                },
+                "required": [
+                  "hex"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "rgb": {
+                    "type": "string",
+                    "pattern": "^rgba?\\("
+                  }
+                },
+                "required": [
+                  "rgb"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "hsl": {
+                    "type": "string",
+                    "pattern": "^hsla?\\("
+                  }
+                },
+                "required": [
+                  "hsl"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "string",
+                    "description": "Raw color value or CSS variable"
+                  }
+                },
+                "required": [
+                  "raw"
+                ]
+              }
+            ]
+          },
+          "radius": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "controlType": "border"
+    },
+    "arrowTypography": {
+      "label": "Typography",
+      "css": [
+        {
+          "property": "font",
+          "selector": ".swiper-button"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "Typography settings",
+        "properties": {
+          "font-family": {
+            "type": "string"
+          },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
+          "font-size": {
+            "type": "string"
+          },
+          "font-weight": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "font-style": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "italic",
+              "oblique"
+            ]
+          },
+          "line-height": {
+            "type": "string"
+          },
+          "letter-spacing": {
+            "type": "string"
+          },
+          "text-align": {
+            "type": "string",
+            "enum": [
+              "left",
+              "center",
+              "right",
+              "justify"
+            ]
+          },
+          "text-transform": {
+            "type": "string",
+            "enum": [
+              "none",
+              "uppercase",
+              "lowercase",
+              "capitalize"
+            ]
+          },
+          "text-decoration": {
+            "type": "string"
+          },
+          "color": {
+            "description": "Color value in various formats",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hex": {
+                    "type": "string",
+                    "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                  }
+                },
+                "required": [
+                  "hex"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "rgb": {
+                    "type": "string",
+                    "pattern": "^rgba?\\("
+                  }
+                },
+                "required": [
+                  "rgb"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "hsl": {
+                    "type": "string",
+                    "pattern": "^hsla?\\("
+                  }
+                },
+                "required": [
+                  "hsl"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "string",
+                    "description": "Raw color value or CSS variable"
+                  }
+                },
+                "required": [
+                  "raw"
+                ]
+              }
+            ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "controlType": "typography"
+    },
+    "prevArrow": {
+      "label": "Prev arrow",
+      "css": [
+        {
+          "selector": ".bricks-swiper-button-prev > *"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "Icon settings",
+        "properties": {
+          "library": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "svg": {
+            "type": "object"
+          }
+        }
+      },
+      "controlType": "icon"
+    },
+    "prevArrowTop": {
+      "label": "Top",
+      "units": true,
+      "css": [
+        {
+          "property": "top",
+          "selector": ".bricks-swiper-button-prev"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "prevArrowRight": {
+      "label": "Right",
+      "units": true,
+      "css": [
+        {
+          "property": "right",
+          "selector": ".bricks-swiper-button-prev"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "prevArrowBottom": {
+      "label": "Bottom",
+      "units": true,
+      "css": [
+        {
+          "property": "bottom",
+          "selector": ".bricks-swiper-button-prev"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "prevArrowLeft": {
+      "label": "Left",
+      "units": true,
+      "css": [
+        {
+          "property": "left",
+          "selector": ".bricks-swiper-button-prev"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "prevArrowTransform": {
+      "label": "Transform",
+      "css": [
+        {
+          "property": "transform",
+          "selector": ".bricks-swiper-button-prev"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "CSS transform settings",
+        "properties": {
+          "translateX": {
+            "type": "string"
+          },
+          "translateY": {
+            "type": "string"
+          },
+          "translateZ": {
+            "type": "string"
+          },
+          "scaleX": {
+            "type": "string"
+          },
+          "scaleY": {
+            "type": "string"
+          },
+          "scaleZ": {
+            "type": "string"
+          },
+          "rotateX": {
+            "type": "string"
+          },
+          "rotateY": {
+            "type": "string"
+          },
+          "rotateZ": {
+            "type": "string"
+          },
+          "skewX": {
+            "type": "string"
+          },
+          "skewY": {
+            "type": "string"
+          },
+          "perspective": {
+            "type": "string"
+          }
+        }
+      },
+      "controlType": "transform"
+    },
+    "nextArrow": {
+      "label": "Next arrow",
+      "css": [
+        {
+          "selector": ".bricks-swiper-button-next > *"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "Icon settings",
+        "properties": {
+          "library": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "svg": {
+            "type": "object"
+          }
+        }
+      },
+      "controlType": "icon"
+    },
+    "nextArrowTop": {
+      "label": "Top",
+      "units": true,
+      "css": [
+        {
+          "property": "top",
+          "selector": ".bricks-swiper-button-next"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "nextArrowRight": {
+      "label": "Right",
+      "units": true,
+      "css": [
+        {
+          "property": "right",
+          "selector": ".bricks-swiper-button-next"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "nextArrowBottom": {
+      "label": "Bottom",
+      "units": true,
+      "css": [
+        {
+          "property": "bottom",
+          "selector": ".bricks-swiper-button-next"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "nextArrowLeft": {
+      "label": "Left",
+      "units": true,
+      "css": [
+        {
+          "property": "left",
+          "selector": ".bricks-swiper-button-next"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "nextArrowTransform": {
+      "label": "Transform",
+      "css": [
+        {
+          "property": "transform",
+          "selector": ".bricks-swiper-button-next"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "CSS transform settings",
+        "properties": {
+          "translateX": {
+            "type": "string"
+          },
+          "translateY": {
+            "type": "string"
+          },
+          "translateZ": {
+            "type": "string"
+          },
+          "scaleX": {
+            "type": "string"
+          },
+          "scaleY": {
+            "type": "string"
+          },
+          "scaleZ": {
+            "type": "string"
+          },
+          "rotateX": {
+            "type": "string"
+          },
+          "rotateY": {
+            "type": "string"
+          },
+          "rotateZ": {
+            "type": "string"
+          },
+          "skewX": {
+            "type": "string"
+          },
+          "skewY": {
+            "type": "string"
+          },
+          "perspective": {
+            "type": "string"
+          }
+        }
+      },
+      "controlType": "transform"
+    },
+    "dots": {
+      "label": "Show dots",
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "dotsDynamic": {
+      "label": "Dynamic dots",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "dotsVertical": {
+      "label": "Vertical",
+      "css": [
+        {
+          "property": "flex-direction",
+          "selector": ".swiper-pagination-bullets",
+          "value": "column"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "dotsHeight": {
+      "label": "Height",
+      "units": true,
+      "css": [
+        {
+          "property": "height",
+          "selector": ".swiper-pagination-bullet"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "dotsWidth": {
+      "label": "Width",
+      "units": true,
+      "css": [
+        {
+          "property": "width",
+          "selector": ".swiper-pagination-bullet"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "dotsTop": {
+      "label": "Top",
+      "units": true,
+      "css": [
+        {
+          "property": "top",
+          "selector": ".bricks-swiper-container + .swiper-pagination-bullets"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "dotsRight": {
+      "label": "Right",
+      "units": true,
+      "css": [
+        {
+          "property": "right",
+          "selector": ".bricks-swiper-container + .swiper-pagination-bullets"
+        },
+        {
+          "property": "left",
+          "selector": ".bricks-swiper-container + .swiper-pagination-bullets",
+          "value": "auto"
+        },
+        {
+          "property": "transform",
+          "selector": ".bricks-swiper-container + .swiper-pagination-bullets",
+          "value": "translateX(0)"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "dotsBottom": {
+      "label": "Bottom",
+      "units": true,
+      "css": [
+        {
+          "property": "bottom",
+          "selector": ".bricks-swiper-container + .swiper-pagination-bullets"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "dotsLeft": {
+      "label": "Left",
+      "units": true,
+      "css": [
+        {
+          "property": "left",
+          "selector": ".bricks-swiper-container + .swiper-pagination-bullets"
+        },
+        {
+          "property": "transform",
+          "selector": ".bricks-swiper-container + .swiper-pagination-bullets",
+          "value": "translateX(0)"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "dotsBorder": {
+      "label": "Border",
+      "css": [
+        {
+          "property": "border",
+          "selector": ".swiper-pagination-bullet"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "Border settings",
+        "properties": {
+          "width": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "none",
+              "solid",
+              "dashed",
+              "dotted",
+              "double",
+              "groove",
+              "ridge",
+              "inset",
+              "outset"
+            ]
+          },
+          "color": {
+            "description": "Color value in various formats",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hex": {
+                    "type": "string",
+                    "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                  }
+                },
+                "required": [
+                  "hex"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "rgb": {
+                    "type": "string",
+                    "pattern": "^rgba?\\("
+                  }
+                },
+                "required": [
+                  "rgb"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "hsl": {
+                    "type": "string",
+                    "pattern": "^hsla?\\("
+                  }
+                },
+                "required": [
+                  "hsl"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "string",
+                    "description": "Raw color value or CSS variable"
+                  }
+                },
+                "required": [
+                  "raw"
+                ]
+              }
+            ]
+          },
+          "radius": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "controlType": "border"
+    },
+    "dotsColor": {
+      "label": "Color",
+      "css": [
+        {
+          "property": "background-color",
+          "selector": ".swiper-pagination-bullet"
+        },
+        {
+          "property": "color",
+          "selector": ".swiper-pagination-bullet"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "description": "Color value in various formats",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "hex": {
+                "type": "string",
+                "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+              }
+            },
+            "required": [
+              "hex"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "rgb": {
+                "type": "string",
+                "pattern": "^rgba?\\("
+              }
+            },
+            "required": [
+              "rgb"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "hsl": {
+                "type": "string",
+                "pattern": "^hsla?\\("
+              }
+            },
+            "required": [
+              "hsl"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "raw": {
+                "type": "string",
+                "description": "Raw color value or CSS variable"
+              }
+            },
+            "required": [
+              "raw"
+            ]
+          }
+        ]
+      },
+      "controlType": "color"
+    },
+    "dotsActiveColor": {
+      "label": "Active color",
+      "css": [
+        {
+          "property": "background-color",
+          "selector": ".swiper-pagination-bullet-active"
+        },
+        {
+          "property": "color",
+          "selector": ".swiper-pagination-bullet-active"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "description": "Color value in various formats",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "hex": {
+                "type": "string",
+                "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+              }
+            },
+            "required": [
+              "hex"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "rgb": {
+                "type": "string",
+                "pattern": "^rgba?\\("
+              }
+            },
+            "required": [
+              "rgb"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "hsl": {
+                "type": "string",
+                "pattern": "^hsla?\\("
+              }
+            },
+            "required": [
+              "hsl"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "raw": {
+                "type": "string",
+                "description": "Raw color value or CSS variable"
+              }
+            },
+            "required": [
+              "raw"
+            ]
+          }
+        ]
+      },
+      "controlType": "color"
+    },
+    "dotsSpacing": {
+      "label": "Margin",
+      "css": [
+        {
+          "property": "margin",
+          "selector": ".swiper-pagination-bullet"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "Spacing value with directional properties",
+        "properties": {
+          "top": {
+            "type": "string",
+            "description": "Top spacing value with unit"
+          },
+          "right": {
+            "type": "string",
+            "description": "Right spacing value with unit"
+          },
+          "bottom": {
+            "type": "string",
+            "description": "Bottom spacing value with unit"
+          },
+          "left": {
+            "type": "string",
+            "description": "Left spacing value with unit"
+          }
+        },
+        "additionalProperties": false
+      },
+      "controlType": "spacing"
     },
     "_content": {
       "label": "Content",
@@ -1992,6 +3758,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -2088,6 +3858,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },

@@ -1,15 +1,16 @@
 ---
 name: bricks-maintenance
-description: "Run requested Bricks CSS regeneration or orphan-data inspection/cleanup, distinguishing diagnostics from destructive repair."
+description: "Run requested Bricks CSS regeneration, orphan-data inspection/cleanup or duplicate global data ID repair, distinguishing diagnostics from destructive repair."
 ---
 
 # Bricks: maintenance (via MCP)
 
-Three admin-only housekeeping abilities mirror Bricks maintenance actions (`includes/abilities/maintenance.php`):
+Admin-only housekeeping abilities mirror Bricks maintenance actions (`includes/abilities/maintenance.php`):
 
 - **`bricks/regenerate-css-files`**: rebuild Bricks CSS files.
 - **`bricks/list-orphaned-elements`**: scan for element rows whose `parent` id no longer exists in the same tree.
 - **`bricks/cleanup-orphaned-elements`**: remove those orphan rows.
+- **`bricks/list-duplicate-global-ids`** / **`bricks/repair-duplicate-global-ids`** (Bricks 2.5+): find and repair global data records that share an internal ID, which block Builder saves. Listing does not authorize a repair.
 
 ## `bricks/regenerate-css-files`
 

@@ -7,11 +7,12 @@
     "properties": {
       "action": {
         "type": "string",
-        "description": "Action to perform. show: show element, hide: hide element, click: click element, setAttribute/removeAttribute/toggleAttribute: HTML attribute operations, toggleOffCanvas: toggle offcanvas panel, loadMore: load more query items, loadMoreGallery: load more gallery/media items, startAnimation: CSS animation, lottie: Lottie playback (lottieAction: play, pause, toggle, stop, restart), scrollTo: scroll to element, javascript: call custom JS function, openAddress/closeAddress: map address, clearForm: clear form, storageAdd/storageRemove/storageCount: browser storage operations.",
+        "description": "Action to perform. show: Show element; hide: Hide element; click: Click element; setText: Set text; setAttribute: Set attribute; removeAttribute: Remove attribute; toggleAttribute: Toggle attribute; toggleOffCanvas: Toggle offcanvas; loadMore: Load more (Query loop); loadMoreGallery: Load more (Image gallery); startAnimation: Start animation; lottie: Lottie: Playback; scrollTo: Scroll to; sliderPlayback: Slider playback; checkoutStep: Checkout step; javascript: JavaScript (Function); openAddress: Open address (Map); closeAddress: Close address (Map); clearForm: Clear form; copyToClipboard: Copy to clipboard; storageAdd: Browser storage: Add; storageRemove: Browser storage: Remove; storageCount: Browser storage: Count.",
         "enum": [
           "show",
           "hide",
           "click",
+          "setText",
           "setAttribute",
           "removeAttribute",
           "toggleAttribute",
@@ -21,10 +22,13 @@
           "startAnimation",
           "lottie",
           "scrollTo",
+          "sliderPlayback",
+          "checkoutStep",
           "javascript",
           "openAddress",
           "closeAddress",
           "clearForm",
+          "copyToClipboard",
           "storageAdd",
           "storageRemove",
           "storageCount"
@@ -916,7 +920,7 @@
       },
       "trigger": {
         "type": "string",
-        "description": "Event that fires this interaction. Element: click, mouseover, focus, blur, mouseenter, mouseleave, enterView, leaveView, animationEnd, ajaxStart, ajaxEnd, filterSubmitStart, filterSubmitEnd, formSubmit, formSuccess, formError. Browser: scroll, contentLoaded, mouseleaveWindow. Query filters: filterOptionEmpty, filterOptionNotEmpty. WooCommerce: wooAddedToCart, wooAddingToCart, wooRemovedFromCart, wooUpdateCart, wooCouponApplied, wooCouponRemoved.",
+        "description": "Event that fires this interaction. Element: click, mouseover, focus, blur, mouseenter, mouseleave, enterView, leaveView, animationEnd, ajaxStart, ajaxEnd, filterSubmitStart, filterSubmitEnd, formSubmit, copySuccess, copyFail, formSuccess, formError. Browser / Window: scroll, contentLoaded, mouseleaveWindow. Query filters: filterOptionEmpty, filterOptionNotEmpty. WooCommerce: wooAddedToCart, wooAddingToCart, wooRemovedFromCart, wooCartContentsChanged, wooUpdateCart, wooCouponApplied, wooCouponError, wooCouponRemoved, wooDynamicFragmentsRefreshed, wooCheckoutStepChanged.",
         "enum": [
           "click",
           "mouseover",
@@ -932,6 +936,8 @@
           "filterSubmitStart",
           "filterSubmitEnd",
           "formSubmit",
+          "copySuccess",
+          "copyFail",
           "formSuccess",
           "formError",
           "scroll",
@@ -942,9 +948,13 @@
           "wooAddedToCart",
           "wooAddingToCart",
           "wooRemovedFromCart",
+          "wooCartContentsChanged",
           "wooUpdateCart",
           "wooCouponApplied",
-          "wooCouponRemoved"
+          "wooCouponError",
+          "wooCouponRemoved",
+          "wooDynamicFragmentsRefreshed",
+          "wooCheckoutStepChanged"
         ]
       },
       "visibilityThreshold": {

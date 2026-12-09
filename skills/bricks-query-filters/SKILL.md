@@ -98,8 +98,8 @@ Custom providers can be registered via `bricks/filter_element/data_source_{sourc
 
 1. User clicks a filter option.
 2. Bricks frontend JS reads filter instances from `window.bricksData.filterInstances` and the selected filter state.
-3. It POSTs JSON to the Bricks REST endpoint `query_result` with `queryElementId`, `postId`, selected filters, original query vars, language, and template context (`src/assets/js/frontend.js:16915-17126`).
-4. `Api::render_query_result()` runs the target query with the filter's meta_query / tax_query injected (`includes/api.php:1999-2137`).
+3. It POSTs JSON to the Bricks REST endpoint `query_result` with `queryElementId`, `postId`, selected filters, original query vars, language, and template context (`src/assets/js/frontend.js:17628-17839`).
+4. `Api::render_query_result()` runs the target query with the filter's meta_query / tax_query injected (`includes/api.php:2012-2150`).
 5. Returns HTML for the target query's loop. Frontend swaps it in, updates URL via pushState.
 
 **The 3 conditions the target query must meet for AJAX swap to work:**
@@ -109,7 +109,7 @@ Custom providers can be registered via `bricks/filter_element/data_source_{sourc
 
 ## Components and filter targets
 
-Current Bricks has component-aware query-loop handling: query trails can carry `data-query-component-id`, and frontend AJAX uses that component id when locating the loop DOM (`includes/elements/base.php:4499-4502`, `src/assets/js/frontend.js:542`).
+Current Bricks has component-aware query-loop handling: query trails can carry `data-query-component-id`, and frontend AJAX uses that component id when locating the loop DOM (`includes/elements/base.php:4657-4660`, `src/assets/js/frontend.js:542`).
 
 Still, a filter only works when its `filterQueryId` points to a query instance present on the rendered page. If a component instance contains a filter but not the matching query, the filter has no usable target. Prefer keeping the filter and its target query together at the page/template level, or ship them together inside the same component.
 

@@ -134,7 +134,7 @@ See the **bricks-components** skill for slots, nested components, and property b
 ### Add or replace a scale
 1. Pick the naming first (t-shirt or numeric) and stick to it across typography + spacing.
 2. `generate-scale-variables` with `save: false`: review output with user.
-3. Once approved, pass the returned rows to ownership-guarded `set-global-variables`.
+3. Once approved, persist as described in [variables](references/variables.md).
 4. `list-global-variables` to verify.
 
 For building a full design system from an empty site, use the **bricks-seed-design-system** skill. For cleanup of an existing one, use **bricks-audit-design-system**.

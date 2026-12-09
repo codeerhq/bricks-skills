@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://elements/woocommerce-account-view-order",
-  "schemaVersion": "2.5-beta",
+  "schemaVersion": "2.5",
   "type": "object",
   "title": "Account - View order",
   "description": "Schema for Bricks Account - View order element",
@@ -55,6 +55,10 @@
         "properties": {
           "font-family": {
             "type": "string"
+          },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
           },
           "font-size": {
             "type": "string"
@@ -152,10 +156,165 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
       "controlType": "typography"
+    },
+    "orderMarkMarginRight": {
+      "label": "Margin right",
+      "units": true,
+      "css": [
+        {
+          "property": "margin-right",
+          "selector": "mark:not(:last-of-type)",
+          "value": "%s",
+          "skipIfSet": "orderMarkMargin"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "orderMarkMargin": {
+      "label": "Margin",
+      "css": [
+        {
+          "property": "margin",
+          "selector": "mark"
+        }
+      ],
+      "valueSchema": {
+        "type": "object",
+        "description": "Spacing value with directional properties",
+        "properties": {
+          "top": {
+            "type": "string",
+            "description": "Top spacing value with unit"
+          },
+          "right": {
+            "type": "string",
+            "description": "Right spacing value with unit"
+          },
+          "bottom": {
+            "type": "string",
+            "description": "Bottom spacing value with unit"
+          },
+          "left": {
+            "type": "string",
+            "description": "Left spacing value with unit"
+          }
+        },
+        "additionalProperties": false
+      },
+      "controlType": "dimensions"
     },
     "orderMarkPadding": {
       "label": "Padding",
@@ -253,6 +412,135 @@
       },
       "controlType": "color"
     },
+    "orderMarkBorder": {
+      "label": "Border",
+      "css": [
+        {
+          "property": "border",
+          "selector": "mark"
+        }
+      ],
+      "valueSchema": {
+        "type": "object",
+        "description": "Border settings",
+        "properties": {
+          "width": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "none",
+              "solid",
+              "dashed",
+              "dotted",
+              "double",
+              "groove",
+              "ridge",
+              "inset",
+              "outset"
+            ]
+          },
+          "color": {
+            "description": "Color value in various formats",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hex": {
+                    "type": "string",
+                    "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                  }
+                },
+                "required": [
+                  "hex"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "rgb": {
+                    "type": "string",
+                    "pattern": "^rgba?\\("
+                  }
+                },
+                "required": [
+                  "rgb"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "hsl": {
+                    "type": "string",
+                    "pattern": "^hsla?\\("
+                  }
+                },
+                "required": [
+                  "hsl"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "string",
+                    "description": "Raw color value or CSS variable"
+                  }
+                },
+                "required": [
+                  "raw"
+                ]
+              }
+            ]
+          },
+          "radius": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "controlType": "border"
+    },
     "orderMarkTypography": {
       "label": "Typography",
       "css": [
@@ -267,6 +555,10 @@
         "properties": {
           "font-family": {
             "type": "string"
+          },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
           },
           "font-size": {
             "type": "string"
@@ -364,6 +656,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -398,6 +788,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -494,6 +888,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -886,6 +1378,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -982,6 +1478,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -1352,6 +1946,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -1448,6 +2046,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -1818,6 +2514,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -1914,6 +2614,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -2284,6 +3082,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -2380,6 +3182,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -2750,6 +3650,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -2846,6 +3750,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -3216,6 +4218,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -3312,6 +4318,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -3557,6 +4661,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -3653,6 +4761,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -3898,6 +5104,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -3994,6 +5204,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -4364,6 +5672,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -4460,6 +5772,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -4830,6 +6240,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -4926,6 +6340,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -5296,6 +6808,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -5392,6 +6908,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -5637,6 +7251,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -5733,6 +7351,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -5978,6 +7694,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -6074,10 +7794,237 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
       "controlType": "typography"
+    },
+    "orderDetailsTfootCellBorder": {
+      "label": "Border",
+      "css": [
+        {
+          "property": "border",
+          "selector": ".woocommerce-order-details tfoot tr > *"
+        }
+      ],
+      "valueSchema": {
+        "type": "object",
+        "description": "Border settings",
+        "properties": {
+          "width": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "none",
+              "solid",
+              "dashed",
+              "dotted",
+              "double",
+              "groove",
+              "ridge",
+              "inset",
+              "outset"
+            ]
+          },
+          "color": {
+            "description": "Color value in various formats",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hex": {
+                    "type": "string",
+                    "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                  }
+                },
+                "required": [
+                  "hex"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "rgb": {
+                    "type": "string",
+                    "pattern": "^rgba?\\("
+                  }
+                },
+                "required": [
+                  "rgb"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "hsl": {
+                    "type": "string",
+                    "pattern": "^hsla?\\("
+                  }
+                },
+                "required": [
+                  "hsl"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "string",
+                    "description": "Raw color value or CSS variable"
+                  }
+                },
+                "required": [
+                  "raw"
+                ]
+              }
+            ]
+          },
+          "radius": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "controlType": "border"
     },
     "orderAgainButtonMargin": {
       "label": "Margin",
@@ -6444,6 +8391,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -6540,6 +8491,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -6910,6 +8959,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -7006,6 +9059,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -7376,6 +9527,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -7472,6 +9627,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -7842,6 +10095,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -7938,6 +10195,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -8871,6 +11226,10 @@
           "font-family": {
             "type": "string"
           },
+          "fallback": {
+            "type": "string",
+            "description": "Font stack appended to font-family, e.g. \"Arial, sans-serif\""
+          },
           "font-size": {
             "type": "string"
           },
@@ -8967,6 +11326,104 @@
                 ]
               }
             ]
+          },
+          "font-variants": {
+            "type": "array",
+            "description": "Font variants to load (theme style Body and All headings typography only). Not output as CSS.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "font-variation-settings": {
+            "type": "string"
+          },
+          "white-space": {
+            "type": "string"
+          },
+          "text-wrap": {
+            "type": "string"
+          },
+          "text-shadow": {
+            "type": "object",
+            "description": "Text shadow settings",
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "offsetX": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "offsetY": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "blur": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "color": {
+                "description": "Color value in various formats",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hex": {
+                        "type": "string",
+                        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                      }
+                    },
+                    "required": [
+                      "hex"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "rgb": {
+                        "type": "string",
+                        "pattern": "^rgba?\\("
+                      }
+                    },
+                    "required": [
+                      "rgb"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hsl": {
+                        "type": "string",
+                        "pattern": "^hsla?\\("
+                      }
+                    },
+                    "required": [
+                      "hsl"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "description": "Raw color value or CSS variable"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ]
+                  }
+                ]
+              }
+            }
           }
         }
       },

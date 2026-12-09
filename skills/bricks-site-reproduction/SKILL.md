@@ -160,7 +160,7 @@ create it first through `set-global-variable-categories` with both current owner
 values, then re-read before saving variables.
 
 For a regular source scale, use `generate-scale-variables` to preview exact rows, then
-persist those rows through ownership-guarded `set-global-variables`. `save: true` is unsupported. Irregular
+persist those rows through ownership-guarded `set-global-variables`. `save: true` is unsupported for a new scale. Irregular
 scales need carefully reviewed manual rows.
 
 ### Bind tokens through a root theme style

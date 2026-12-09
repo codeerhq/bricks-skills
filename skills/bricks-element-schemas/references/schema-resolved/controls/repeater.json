@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://controls/repeater",
-  "schemaVersion": "2.5-beta",
+  "schemaVersion": "2.5",
   "title": "Repeater Control",
   "description": "Repeatable fields array",
   "type": "array",

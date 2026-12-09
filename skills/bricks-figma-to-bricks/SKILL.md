@@ -50,8 +50,8 @@ as `light`, not a `hex`/name pair. A palette color with `raw: "var(--name)"` emi
 that variable: do not duplicate it as a global variable.
 
 Variables/categories use paired ownership from one fresh `list-global-variables`
-read. Category fields are IDs. `generate-scale-variables` previews; persist reviewed
-rows through `set-global-variables`, not `save: true`. Use **bricks-design-systems**
+read. Category fields are IDs. `generate-scale-variables` previews; persist a new
+scale's reviewed rows through `set-global-variables`, not `save: true`. Use **bricks-design-systems**
 for category changes and shared-resource details.
 
 Create/update root defaults only for a foundation or requested site-wide change.

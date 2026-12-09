@@ -1,9 +1,13 @@
 # Bricks Skills Changelog
 
-## 0.2.0-beta.1
+## 0.2.0
 
-Prerelease for Bricks 2.5 beta. Guidance for Bricks 2.4 sites is unchanged unless noted.
+Aligned with Bricks 2.5. Guidance for Bricks 2.4 sites is unchanged unless noted.
 
+- Apply ratio changes to an existing scale with `generate-scale-variables` and `save: true` in Bricks 2.5. New scales and step changes still persist previewed rows through `set-global-variables`.
+- Add duplicate global data ID listing and repair to `bricks-maintenance`.
+- Correct the query loop type discovery ability name in `bricks-dynamic-data` to `list-query-loop-types`.
+- Explain mobile-first responsive setting keys (`<key>:<baseKey>`) and keep non-responsive settings unsuffixed.
 - Add `bricks-drafts` for experimental drafts, site versions, design alternatives, comparisons, review links, publishing and undo in Bricks 2.5. Agents never fall back to live writes when a draft was requested.
 - Use global data revisions in Bricks 2.5 to undo or restore deleted classes, variables, palettes, components and theme styles; transfer-package backups remain the path on older sites.
 - Pass `expectedOwnership` when updating or deleting a custom font in Bricks 2.5.
@@ -12,7 +16,7 @@ Prerelease for Bricks 2.5 beta. Guidance for Bricks 2.4 sites is unchanged unles
 - Document cookie element conditions, copy to clipboard, set text, slider playback and Lottie interaction actions, footer reveal, the `:label` dynamic data modifier, time-only form pickers, field descriptions and repeater component properties.
 - Explain that Code element and Query Editor PHP errors in Bricks 2.5 are shown only to users who can execute code.
 - Note that Bricks abilities are no longer experimental in Bricks 2.5, and list the new drafts and Filter Manager Builder permissions and settings.
-- Refresh bundled element and settings schemas from Bricks 2.5 beta, including Lottie and Filter - Geolocation.
+- Refresh bundled element and settings schemas from Bricks 2.5, including Lottie, Filter - Geolocation, slider and carousel arrow controls, and API query settings.
 - Update Bricks source line references that moved in 2.5.
 
 ## 0.1.5

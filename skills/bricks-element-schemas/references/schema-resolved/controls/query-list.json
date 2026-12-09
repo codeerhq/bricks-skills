@@ -1,16 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://controls/query-list",
-  "schemaVersion": "2.5-beta",
+  "schemaVersion": "2.5",
   "title": "Query List Control",
-  "description": "Unknown control type: query-list",
-  "type": [
-    "string",
-    "object",
-    "array",
-    "boolean",
-    "number"
-  ],
+  "description": "Element ID of the target query loop",
+  "type": "string",
   "controlProperties": [
     "type",
     "label",
