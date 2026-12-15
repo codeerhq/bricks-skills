@@ -12,7 +12,7 @@ The runtime Bricks MCP and the bundled resolved schemas answer different questio
 - **Runtime MCP:** what this connected site actually has installed and registered.
 - **Bundled schemas:** how Bricks values are shaped, especially complex controls such as `image`, `link`, `typography`, `query`, `repeater`, `form`, `interactions`, and responsive/pseudo-class setting keys.
 
-Use both for non-trivial writes. Runtime first, bundled value schema second. The bundled snapshot is generated from Bricks 2.5 beta, so it can include elements and controls that older sites lack, such as Lottie and Filter - Geolocation; conditional or dynamically assembled controls can be absent from a static export. A missing bundled key does not prove a runtime control is unsupported.
+Use both for non-trivial writes. Runtime first, bundled value schema second. The bundled snapshot is based on Bricks 2.5.1, so it can include elements and controls that older sites lack, such as Lottie and Filter - Geolocation; conditional or dynamically assembled controls can be absent from a static export. A missing bundled key does not prove a runtime control is unsupported.
 
 Runtime control schemas are generally not full default-child templates. In Bricks
 2.4.2+, `bricks/get-element-schema` exposes `nestableChildren` for `nav-nested`
@@ -43,6 +43,12 @@ Do not use element `id` for human-readable anchors such as `hero` or `pricing-se
 4. **Academy docs:** use deployed schema docs only when the local skill bundle is unavailable or you need to compare against published docs.
 
 Do not load every schema into context. Fetch the one element/control/global schema you need.
+
+## Logical spacing and position
+
+On Bricks 2.5.1+, use a single value such as `"_marginInlineStart": "24px"` for a logical side. The `_margin`, `_padding` and `_inset` prefixes accept `InlineStart`, `InlineEnd`, `BlockStart` and `BlockEnd`. Check the target control before writing.
+
+Keep physical values as fallbacks. Generated logical declarations follow physical ones at the same selector and breakpoint. Clearing a logical value reveals its physical fallback. CSS Sync preserves authored order until a spacing control is edited.
 
 ## Responsive and pseudo-class keys
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://controls/filter-definition-manager",
-  "schemaVersion": "2.5",
+  "schemaVersion": "2.5.1",
   "title": "Filter Definition Manager Control",
   "description": "Global filter ID, or an empty string for a local filter",
   "type": "string",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://settings/template",
-  "schemaVersion": "2.5",
+  "schemaVersion": "2.5.1",
   "type": "object",
   "title": "Bricks Template settings",
   "description": "Schema for Bricks template settings controls",
@@ -1862,6 +1862,78 @@
       },
       "controlType": "number"
     },
+    "searchCriteriaCustom": {
+      "label": "Custom search criteria",
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "searchPostFields": {
+      "label": "Search post fields",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "searchPostMatchAnyWord": {
+      "label": "Match any word",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "searchPostMeta": {
+      "label": "Search post meta fields",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
+    "searchPostMetaKeys": {
+      "label": "Post meta keys",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "controlType": "repeater"
+    },
+    "searchPostQuery": {
+      "label": "Post fields",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "controlType": "repeater"
+    },
+    "searchPostTaxonomies": {
+      "label": "Taxonomies",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "controlType": "repeater"
+    },
+    "searchPostTerms": {
+      "label": "Search post terms",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
+    },
     "templateConditions": {
       "label": "Archive type",
       "multiple": true,
@@ -2000,6 +2072,14 @@
         }
       },
       "controlType": "repeater"
+    },
+    "useWeightScore": {
+      "label": "Use weight score",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "boolean"
+      },
+      "controlType": "checkbox"
     }
   }
 }

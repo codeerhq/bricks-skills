@@ -92,6 +92,8 @@ The MCP `set-template-conditions` ability accepts the conditions array at the to
 
 Bricks stores that array as `_bricks_template_settings.templateConditions`.
 
+On Bricks 2.5.1+, preserve each existing condition’s optional string `id` when replacing the array. This identifies the row. The `ids` array selects posts. Older ability schemas can reject the row `id`, so check the target schema before sending it.
+
 The `main` enum is exactly: `any`, `frontpage`, `postType`, `archiveType`, `search`, `error`, `terms`, `ids`, `hook`. `hook` is accepted by the MCP validator for legacy/convenience input, but `set-template-conditions` stores it as `any` when `hookName` is present (`includes/abilities/templates.php:1006-1014`). **Do not invent kinds.** In particular:
 - `any` (NOT `entireWebsite`)
 - `terms` (NOT `archiveTerm`)

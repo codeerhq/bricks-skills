@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://elements/slider-nested",
-  "schemaVersion": "2.5",
+  "schemaVersion": "2.5.1",
   "type": "object",
-  "title": "Slidercarousel elementbricks (Nestable)",
-  "description": "Schema for Bricks Slidercarousel elementbricks (Nestable) element",
+  "title": "Slider (Nestable)",
+  "description": "Schema for Bricks Slider (Nestable) element",
   "metadata": {
     "name": "slider-nested",
     "category": "media",
@@ -14,7 +14,6 @@
   "settings": {
     "optionsType": {
       "label": "Options type",
-      "default": "Default",
       "options": {
         "default": "Default",
         "custom": "Custom"
@@ -48,6 +47,7 @@
       "label": "Type",
       "options": {
         "loop": "Loop",
+        "slide": "Slide",
         "fade": "Fade"
       },
       "hasRequired": true,
@@ -128,8 +128,8 @@
     },
     "height": {
       "label": "Height",
-      "units": true,
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -145,8 +145,8 @@
     },
     "gap": {
       "label": "Spacing",
-      "units": true,
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -327,6 +327,353 @@
       },
       "controlType": "checkbox"
     },
+    "playbackPauseText": {
+      "label": "Pause",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "string"
+      },
+      "controlType": "text"
+    },
+    "playbackPlayText": {
+      "label": "Play",
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "string"
+      },
+      "controlType": "text"
+    },
+    "playbackControlTypography": {
+      "label": "Typography",
+      "css": [
+        {
+          "property": "font",
+          "selector": "> .bricks-slider-playback"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "Typography settings",
+        "properties": {
+          "font-family": {
+            "type": "string"
+          },
+          "font-size": {
+            "type": "string"
+          },
+          "font-weight": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "font-style": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "italic",
+              "oblique"
+            ]
+          },
+          "line-height": {
+            "type": "string"
+          },
+          "letter-spacing": {
+            "type": "string"
+          },
+          "text-align": {
+            "type": "string",
+            "enum": [
+              "left",
+              "center",
+              "right",
+              "justify"
+            ]
+          },
+          "text-transform": {
+            "type": "string",
+            "enum": [
+              "none",
+              "uppercase",
+              "lowercase",
+              "capitalize"
+            ]
+          },
+          "text-decoration": {
+            "type": "string"
+          },
+          "color": {
+            "description": "Color value in various formats",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hex": {
+                    "type": "string",
+                    "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                  }
+                },
+                "required": [
+                  "hex"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "rgb": {
+                    "type": "string",
+                    "pattern": "^rgba?\\("
+                  }
+                },
+                "required": [
+                  "rgb"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "hsl": {
+                    "type": "string",
+                    "pattern": "^hsla?\\("
+                  }
+                },
+                "required": [
+                  "hsl"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "string",
+                    "description": "Raw color value or CSS variable"
+                  }
+                },
+                "required": [
+                  "raw"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "controlType": "typography"
+    },
+    "playbackControlBackground": {
+      "label": "Background",
+      "css": [
+        {
+          "property": "background-color",
+          "selector": "> .bricks-slider-playback"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "description": "Color value in various formats",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "hex": {
+                "type": "string",
+                "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+              }
+            },
+            "required": [
+              "hex"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "rgb": {
+                "type": "string",
+                "pattern": "^rgba?\\("
+              }
+            },
+            "required": [
+              "rgb"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "hsl": {
+                "type": "string",
+                "pattern": "^hsla?\\("
+              }
+            },
+            "required": [
+              "hsl"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "raw": {
+                "type": "string",
+                "description": "Raw color value or CSS variable"
+              }
+            },
+            "required": [
+              "raw"
+            ]
+          }
+        ]
+      },
+      "controlType": "color"
+    },
+    "playbackControlBorder": {
+      "label": "Border",
+      "css": [
+        {
+          "property": "border",
+          "selector": "> .bricks-slider-playback"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": "object",
+        "description": "Border settings",
+        "properties": {
+          "width": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "none",
+              "solid",
+              "dashed",
+              "dotted",
+              "double",
+              "groove",
+              "ridge",
+              "inset",
+              "outset"
+            ]
+          },
+          "color": {
+            "description": "Color value in various formats",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hex": {
+                    "type": "string",
+                    "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+                  }
+                },
+                "required": [
+                  "hex"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "rgb": {
+                    "type": "string",
+                    "pattern": "^rgba?\\("
+                  }
+                },
+                "required": [
+                  "rgb"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "hsl": {
+                    "type": "string",
+                    "pattern": "^hsla?\\("
+                  }
+                },
+                "required": [
+                  "hsl"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "string",
+                    "description": "Raw color value or CSS variable"
+                  }
+                },
+                "required": [
+                  "raw"
+                ]
+              }
+            ]
+          },
+          "radius": {
+            "type": "object",
+            "description": "Spacing value with directional properties",
+            "properties": {
+              "top": {
+                "type": "string",
+                "description": "Top spacing value with unit"
+              },
+              "right": {
+                "type": "string",
+                "description": "Right spacing value with unit"
+              },
+              "bottom": {
+                "type": "string",
+                "description": "Bottom spacing value with unit"
+              },
+              "left": {
+                "type": "string",
+                "description": "Left spacing value with unit"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "controlType": "border"
+    },
+    "playbackControlPadding": {
+      "label": "Padding",
+      "css": [
+        {
+          "property": "padding",
+          "selector": "> .bricks-slider-playback"
+        }
+      ],
+      "hasRequired": true,
+      "valueSchema": {
+        "type": [
+          "string",
+          "object",
+          "array",
+          "boolean",
+          "number"
+        ]
+      },
+      "controlType": "dimensions"
+    },
     "playbackControlPosition": {
       "label": "Position",
       "options": {
@@ -356,6 +703,118 @@
         ]
       },
       "controlType": "select"
+    },
+    "playbackControlTop": {
+      "label": "Top",
+      "css": [
+        {
+          "property": "top",
+          "selector": "> .bricks-slider-playback"
+        },
+        {
+          "property": "bottom",
+          "selector": "> .bricks-slider-playback",
+          "value": "auto"
+        }
+      ],
+      "hasRequired": true,
+      "units": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "playbackControlRight": {
+      "label": "Right",
+      "css": [
+        {
+          "property": "right",
+          "selector": "> .bricks-slider-playback"
+        },
+        {
+          "property": "left",
+          "selector": "> .bricks-slider-playback",
+          "value": "auto"
+        }
+      ],
+      "hasRequired": true,
+      "units": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "playbackControlBottom": {
+      "label": "Bottom",
+      "css": [
+        {
+          "property": "bottom",
+          "selector": "> .bricks-slider-playback"
+        },
+        {
+          "property": "top",
+          "selector": "> .bricks-slider-playback",
+          "value": "auto"
+        }
+      ],
+      "hasRequired": true,
+      "units": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "playbackControlLeft": {
+      "label": "Left",
+      "css": [
+        {
+          "property": "left",
+          "selector": "> .bricks-slider-playback"
+        },
+        {
+          "property": "right",
+          "selector": "> .bricks-slider-playback",
+          "value": "auto"
+        }
+      ],
+      "hasRequired": true,
+      "units": true,
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
     },
     "rewind": {
       "label": "Rewind",
@@ -762,7 +1221,6 @@
     },
     "arrowHeight": {
       "label": "Height",
-      "units": true,
       "css": [
         {
           "property": "height",
@@ -770,6 +1228,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -785,7 +1244,6 @@
     },
     "arrowWidth": {
       "label": "Width",
-      "units": true,
       "css": [
         {
           "property": "width",
@@ -793,6 +1251,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1070,7 +1529,6 @@
     },
     "arrowSize": {
       "label": "Size",
-      "units": true,
       "css": [
         {
           "property": "font-size",
@@ -1094,6 +1552,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1510,7 +1969,7 @@
       "controlType": "icon"
     },
     "prevArrowTop": {
-      "units": true,
+      "label": "Top",
       "css": [
         {
           "property": "top",
@@ -1518,6 +1977,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1533,7 +1993,6 @@
     },
     "prevArrowRight": {
       "label": "Right",
-      "units": true,
       "css": [
         {
           "property": "right",
@@ -1541,6 +2000,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1556,7 +2016,6 @@
     },
     "prevArrowBottom": {
       "label": "Bottom",
-      "units": true,
       "css": [
         {
           "property": "bottom",
@@ -1564,6 +2023,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1579,7 +2039,6 @@
     },
     "prevArrowLeft": {
       "label": "Left",
-      "units": true,
       "css": [
         {
           "property": "left",
@@ -1587,6 +2046,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1679,7 +2139,7 @@
       "controlType": "icon"
     },
     "nextArrowTop": {
-      "units": true,
+      "label": "Top",
       "css": [
         {
           "property": "top",
@@ -1687,6 +2147,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1702,7 +2163,6 @@
     },
     "nextArrowRight": {
       "label": "Right",
-      "units": true,
       "css": [
         {
           "property": "right",
@@ -1710,6 +2170,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1725,7 +2186,6 @@
     },
     "nextArrowBottom": {
       "label": "Bottom",
-      "units": true,
       "css": [
         {
           "property": "bottom",
@@ -1733,6 +2193,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1748,7 +2209,6 @@
     },
     "nextArrowLeft": {
       "label": "Left",
-      "units": true,
       "css": [
         {
           "property": "left",
@@ -1756,6 +2216,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -1824,6 +2285,7 @@
     },
     "pagination": {
       "label": "Show",
+      "default": true,
       "valueSchema": {
         "type": "boolean"
       },
@@ -1865,7 +2327,6 @@
     },
     "paginationHeight": {
       "label": "Height",
-      "units": true,
       "css": [
         {
           "property": "height",
@@ -1873,6 +2334,12 @@
         }
       ],
       "hasRequired": true,
+      "units": {
+        "px": {
+          "min": 1,
+          "max": 100
+        }
+      },
       "valueSchema": {
         "oneOf": [
           {
@@ -1888,7 +2355,6 @@
     },
     "paginationWidth": {
       "label": "Width",
-      "units": true,
       "css": [
         {
           "property": "width",
@@ -1896,6 +2362,12 @@
         }
       ],
       "hasRequired": true,
+      "units": {
+        "px": {
+          "min": 1,
+          "max": 100
+        }
+      },
       "valueSchema": {
         "oneOf": [
           {
@@ -2109,7 +2581,6 @@
     },
     "paginationHeightActive": {
       "label": "Height",
-      "units": true,
       "css": [
         {
           "property": "height",
@@ -2117,6 +2588,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -2132,7 +2604,6 @@
     },
     "paginationWidthActive": {
       "label": "Width",
-      "units": true,
       "css": [
         {
           "property": "width",
@@ -2140,6 +2611,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -2352,7 +2824,7 @@
       "controlType": "border"
     },
     "paginationTop": {
-      "units": true,
+      "label": "Top",
       "css": [
         {
           "property": "top",
@@ -2365,6 +2837,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -2380,7 +2853,6 @@
     },
     "paginationRight": {
       "label": "Right",
-      "units": true,
       "css": [
         {
           "property": "right",
@@ -2398,6 +2870,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -2413,7 +2886,6 @@
     },
     "paginationBottom": {
       "label": "Bottom",
-      "units": true,
       "css": [
         {
           "property": "bottom",
@@ -2421,6 +2893,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -2436,7 +2909,6 @@
     },
     "paginationLeft": {
       "label": "Left",
-      "units": true,
       "css": [
         {
           "property": "left",
@@ -2454,6 +2926,7 @@
         }
       ],
       "hasRequired": true,
+      "units": true,
       "valueSchema": {
         "oneOf": [
           {
@@ -2543,6 +3016,166 @@
         }
       ],
       "controlType": "spacing"
+    },
+    "_marginInlineStart": {
+      "label": "Margin inline start",
+      "css": [
+        {
+          "property": "margin-inline-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_marginInlineEnd": {
+      "label": "Margin inline end",
+      "css": [
+        {
+          "property": "margin-inline-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_marginBlockStart": {
+      "label": "Margin block start",
+      "css": [
+        {
+          "property": "margin-block-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_marginBlockEnd": {
+      "label": "Margin block end",
+      "css": [
+        {
+          "property": "margin-block-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_paddingInlineStart": {
+      "label": "Padding inline start",
+      "css": [
+        {
+          "property": "padding-inline-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_paddingInlineEnd": {
+      "label": "Padding inline end",
+      "css": [
+        {
+          "property": "padding-inline-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_paddingBlockStart": {
+      "label": "Padding block start",
+      "css": [
+        {
+          "property": "padding-block-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_paddingBlockEnd": {
+      "label": "Padding block end",
+      "css": [
+        {
+          "property": "padding-block-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
     },
     "_width": {
       "label": "Width",
@@ -2764,6 +3397,86 @@
       "css": [
         {
           "property": "left"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_insetInlineStart": {
+      "label": "Inset inline start",
+      "css": [
+        {
+          "property": "inset-inline-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_insetInlineEnd": {
+      "label": "Inset inline end",
+      "css": [
+        {
+          "property": "inset-inline-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_insetBlockStart": {
+      "label": "Inset block start",
+      "css": [
+        {
+          "property": "inset-block-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_insetBlockEnd": {
+      "label": "Inset block end",
+      "css": [
+        {
+          "property": "inset-block-end"
         }
       ],
       "valueSchema": {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bricks://elements/toggle",
-  "schemaVersion": "2.5",
+  "schemaVersion": "2.5.1",
   "type": "object",
   "title": "Toggle",
   "description": "Schema for Bricks Toggle element",
@@ -389,6 +389,166 @@
       ],
       "controlType": "spacing"
     },
+    "_marginInlineStart": {
+      "label": "Margin inline start",
+      "css": [
+        {
+          "property": "margin-inline-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_marginInlineEnd": {
+      "label": "Margin inline end",
+      "css": [
+        {
+          "property": "margin-inline-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_marginBlockStart": {
+      "label": "Margin block start",
+      "css": [
+        {
+          "property": "margin-block-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_marginBlockEnd": {
+      "label": "Margin block end",
+      "css": [
+        {
+          "property": "margin-block-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_paddingInlineStart": {
+      "label": "Padding inline start",
+      "css": [
+        {
+          "property": "padding-inline-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_paddingInlineEnd": {
+      "label": "Padding inline end",
+      "css": [
+        {
+          "property": "padding-inline-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_paddingBlockStart": {
+      "label": "Padding block start",
+      "css": [
+        {
+          "property": "padding-block-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_paddingBlockEnd": {
+      "label": "Padding block end",
+      "css": [
+        {
+          "property": "padding-block-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
     "_width": {
       "label": "Width",
       "css": [
@@ -609,6 +769,86 @@
       "css": [
         {
           "property": "left"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_insetInlineStart": {
+      "label": "Inset inline start",
+      "css": [
+        {
+          "property": "inset-inline-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_insetInlineEnd": {
+      "label": "Inset inline end",
+      "css": [
+        {
+          "property": "inset-inline-end"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_insetBlockStart": {
+      "label": "Inset block start",
+      "css": [
+        {
+          "property": "inset-block-start"
+        }
+      ],
+      "valueSchema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "Value with unit (e.g., \"10px\", \"50%\")"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "controlType": "number"
+    },
+    "_insetBlockEnd": {
+      "label": "Inset block end",
+      "css": [
+        {
+          "property": "inset-block-end"
         }
       ],
       "valueSchema": {

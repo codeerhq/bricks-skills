@@ -65,49 +65,45 @@ if (args['list-settings']) {
 	}))
 
 	console.log(JSON.stringify({ source: path, settings: rows }, null, 2))
-	process.exit(0)
-}
-
-if (!args.compact) {
+} else if (!args.compact) {
 	console.log(JSON.stringify(schema, null, 2))
-	process.exit(0)
-}
-
-const settingFilter = String(args.settings || args.setting || '')
-	.split(',')
-	.map((key) => key.trim())
-	.filter(Boolean)
-
-const settingEntries = settingFilter.length
-	? Object.entries(settings).filter(([key]) => settingFilter.includes(key))
-	: Object.entries(settings)
-
-const compact = {
-	source: path,
-	id: schema.$id,
-	title: schema.title,
-	description: schema.description,
-	metadata: schema.metadata || null,
-	missingSettings: settingFilter.filter((key) => !Object.prototype.hasOwnProperty.call(settings, key))
-}
-
-if (Object.keys(settings).length) {
-	compact.settings = Object.fromEntries(
-		settingEntries.map(([key, control]) => [
-			key,
-			{
-				type: control.controlType || control.type || null,
-				label: control.label || null,
-				options: control.options || null,
-				default: control.default ?? null,
-				hasRequired: !!control.hasRequired,
-				css: control.css || null,
-				valueSchema: control.valueSchema || null
-			}
-		])
-	)
 } else {
-	compact.valueSchema = pickValueSchema(schema)
-}
+	const settingFilter = String(args.settings || args.setting || '')
+		.split(',')
+		.map((key) => key.trim())
+		.filter(Boolean)
 
-console.log(JSON.stringify(compact, null, 2))
+	const settingEntries = settingFilter.length
+		? Object.entries(settings).filter(([key]) => settingFilter.includes(key))
+		: Object.entries(settings)
+
+	const compact = {
+		source: path,
+		id: schema.$id,
+		title: schema.title,
+		description: schema.description,
+		metadata: schema.metadata || null,
+		missingSettings: settingFilter.filter((key) => !Object.prototype.hasOwnProperty.call(settings, key))
+	}
+
+	if (Object.keys(settings).length) {
+		compact.settings = Object.fromEntries(
+			settingEntries.map(([key, control]) => [
+				key,
+				{
+					type: control.controlType || control.type || null,
+					label: control.label || null,
+					options: control.options || null,
+					default: control.default ?? null,
+					hasRequired: !!control.hasRequired,
+					css: control.css || null,
+					valueSchema: control.valueSchema || null
+				}
+			])
+		)
+	} else {
+		compact.valueSchema = pickValueSchema(schema)
+	}
+
+	console.log(JSON.stringify(compact, null, 2))
+}

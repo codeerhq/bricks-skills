@@ -147,7 +147,8 @@ read and preserve unrelated keys. Changing the rem basis or scale bounds is a
 site-wide decision, not a local spacing fix.
 
 For custom pseudo-class choices, use `list-pseudo-classes` / `set-pseudo-classes`
-with current ownership. Preserve existing selectors; removal acknowledgement does
-not prove existing styles are unused. Verify hover, focus and responsive states
+with current ownership. Bricks 2.5.1+ accepts adjacent pseudo selectors such as
+`:hover:focus` and `:not(.disabled):hover::before`. Preserve existing selectors.
+Removal acknowledgement does not prove existing styles are unused. Verify hover, focus and responsive states
 where the changed resource is consumed. Existing framework naming/scales take
 precedence over introducing a parallel scheme.
