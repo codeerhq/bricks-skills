@@ -197,6 +197,8 @@ Supported property definition fields are `id`, `label`, `type`, `connections`, `
 
 **Repeater properties (Bricks 2.5+):** a `repeater` property has recursive typed `fields` (stable `id`, `label`, `type`; field types `text`, `editor`, `image`, `link`, `select`, `toggle`, `repeater`) and rows keyed by field ID. An omitted instance value inherits the default; `[]` means zero rows. Use a fresh field ID when recreating a deleted field or changing its type incompatibly. Loop fields connect through `fieldConnections`, and native repeater controls such as Testimonials items through `repeaterMappings`. Before writing either shape, read `bricks/get-builder-guide { topic: "components" }` on the target site; it documents the exact current contract.
 
+**Icon fields inside repeaters require Bricks 2.5.1+.** Add `icon` to the field types above only when the site supports it. Preserve the native icon object, including SVG data from custom sets. Connect it to an icon control using `fieldConnections` or `repeaterMappings`. For legacy connections without mappings, field keys and types must match either the current schema or the schema from before icon fields were added, including nested fields.
+
 `connections` is keyed by element id inside the component. Each value is an array of setting/control keys on that element. For a global-class property, connect to `_cssGlobalClasses`.
 
 For `type: "class"` specifically:

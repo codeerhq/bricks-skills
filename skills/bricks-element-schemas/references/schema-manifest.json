@@ -1,8 +1,8 @@
 {
-  "source": "Bricks 2.5 schema-docs-bundle/schema-resolved",
-  "bricksVersion": "2.5",
-  "sourceCommit": "643b0db0b5badb4053066743a17b24b41fb14836",
-  "generatedAt": "2026-12-09T08:59:28Z",
+  "source": "Bricks 2.5.1 schema-docs-bundle/schema-resolved with the repeater icon enum corrected to match the runtime",
+  "bricksVersion": "2.5.1",
+  "sourceCommit": "9a329e4f5bc58e2ad9abc484beaca8515978b872",
+  "generatedAt": "2026-12-15T16:43:43Z",
   "counts": {
     "elements": 184,
     "controls": 36,
@@ -853,7 +853,7 @@
     },
     {
       "name": "slider-nested",
-      "title": "Slidercarousel elementbricks (Nestable)",
+      "title": "Slider (Nestable)",
       "category": "media",
       "nestable": true,
       "tag": "div",

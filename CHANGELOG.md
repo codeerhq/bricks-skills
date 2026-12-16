@@ -1,5 +1,11 @@
 # Bricks Skills Changelog
 
+## 0.2.1
+
+- Return the complete JSON when piping a large schema from `get-schema.mjs` into another tool.
+- Refresh the bundled schemas for Bricks 2.5.1, including logical spacing and position controls. The export corrects the repeater field type list to match runtime support for icons.
+- Explain how to preserve native icon values in repeater properties, condition row IDs in templates, and chained pseudo selectors in Bricks 2.5.1.
+
 ## 0.2.0
 
 Aligned with Bricks 2.5. Guidance for Bricks 2.4 sites is unchanged unless noted.
